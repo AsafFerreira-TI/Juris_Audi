@@ -1,7 +1,7 @@
 
 <?php
 
-namespace App\Models;
+namespace App\Models\Cliente;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;

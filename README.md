@@ -1,24 +1,23 @@
 # ⚖️ Juris Audi
 
-```{=html}
+{=html}
 <p align="center">
-```
-`<img src="https://img.shields.io/badge/Laravel-13.24.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13.24.0">`{=html}
-`<img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3">`{=html}
-`<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">`{=html}
-`<img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3">`{=html}
-```{=html}
+<img src="https://img.shields.io/badge/Laravel-13.24.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13.24.0">{=html}
+<img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3">{=html}
+<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">{=html}
+<img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3">{=html}
+{=html}
 </p>
-```
-```{=html}
+
+{=html}
 <p align="center">
-```
+
 Sistema web para gerenciamento e acompanhamento de processos jurídicos,
 desenvolvido para facilitar a organização de informações e atividades
 jurídicas.
-```{=html}
+{=html}
 </p>
-```
+
 ## Sobre o Juris Controller
 
 O **Juris Controller** é uma aplicação web desenvolvida com Laravel,
