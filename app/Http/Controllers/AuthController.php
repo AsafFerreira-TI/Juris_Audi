@@ -154,7 +154,7 @@ class AuthController extends Controller
             $request->codigo,
             $registro->codigo_hash
         )) {
-            return back()->withErrors([
+           return back()->withErrors([
                 'codigo' => 'Código inválido ou expirado.'
             ]);
         }

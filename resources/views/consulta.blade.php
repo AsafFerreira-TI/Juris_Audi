@@ -45,24 +45,7 @@
                        placeholder="0000000-00.0000.0.00.0000"
                        required>
             </div>
-
-            <div class="form-group">
-                <label for="tribunal">Tribunal</label>
-                <select name="tribunal" id="tribunal" required>
-                    <option value="">Selecione...</option>
-                    <option value="auto" {{ old('tribunal') === 'auto' ? 'selected' : '' }}>
-                        Não sei / Detectar automaticamente
-                    </option>
-                    <option value="tjsp" {{ old('tribunal') === 'tjsp' ? 'selected' : '' }}>TJSP (São Paulo)</option>
-                    <option value="tjmg" {{ old('tribunal') === 'tjmg' ? 'selected' : '' }}>TJMG (Minas Gerais)</option>
-                    <option value="tjrj" {{ old('tribunal') === 'tjrj' ? 'selected' : '' }}>TJRJ (Rio de Janeiro)</option>
-                    <option value="trf1" {{ old('tribunal') === 'trf1' ? 'selected' : '' }}>TRF1 (Federal Região 1)</option>
-                    <option value="trt2" {{ old('tribunal') === 'trt2' ? 'selected' : '' }}>TRT2 (Trabalhista SP)</option>
-                    <option value="trt15" {{ old('tribunal') === 'trt15' ? 'selected' : '' }}>TRT15 (Trabalhista Campinas)</option>
-                </select>
-            </div>
-        </div>
-
+        <input type="hidden" name="tribunal" id="tribunal" value="nao">
         <div class="form-actions">
             <button type="submit" class="btn-consulta" id="btnConsultar">
                 Consultar Processo

@@ -1,25 +1,17 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-<<<<<<< HEAD
 use Illuminate\Http\Request;
 use App\Http\Controllers\{
     HomeController, SobreController, AuthController, PerfilController,
     ServicosController, ProcessoController, SolucaoController,
     ConsultaController, GoogleCalendarController
 };
-=======
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\SobreController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\PerfilController;
-use App\Http\Controllers\ServicosController;
-use App\Http\Controllers\ProcessoController;
 
 Route::get('/verificar-codigo', function () {
     if (!session()->has('usuario_2fa_id')) {
         return redirect()->route('login');
-    }
+}
 
     return view('auth.verificar-2fa');
 })->name('2fa.form');
@@ -67,8 +59,6 @@ Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
 
 Route::get('/servicos', [ServicosController::class, 'index'])->name('servicos');
 
-use App\Http\Controllers\SolucaoController;
->>>>>>> 537a27d (	new file:   ['email_advg']))
 
 // --- ROTAS PÚBLICAS ---
 Route::get('/', [HomeController::class, 'index'])->name('home');
