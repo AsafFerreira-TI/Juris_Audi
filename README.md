@@ -1,26 +1,22 @@
 # ⚖️ Juris Audi
 
-{=html}
 <p align="center">
-<img src="https://img.shields.io/badge/Laravel-13.24.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13.24.0">{=html}
-<img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3">{=html}
-<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">{=html}
-<img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3">{=html}
-{=html}
+<img src="https://img.shields.io/badge/Laravel-13.24.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13.24.0">
+<img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3">
+<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+<img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3">
 </p>
 
-{=html}
 <p align="center">
 
 Sistema web para gerenciamento e acompanhamento de processos jurídicos,
 desenvolvido para facilitar a organização de informações e atividades
 jurídicas.
-{=html}
 </p>
 
-## Sobre o Juris Controller
+## Sobre o Juris Audi
 
-O **Juris Controller** é uma aplicação web desenvolvida com Laravel,
+O **Juris Audi** é uma aplicação web desenvolvida com Laravel,
 voltada ao gerenciamento de processos jurídicos.
 
 O sistema busca centralizar informações, facilitar o acompanhamento de
@@ -174,7 +170,7 @@ disponível:
 
 ## Contribuição
 
-Contribuições e sugestões para melhorias no Juris Controller são
+Contribuições e sugestões para melhorias no Juris Audi são
 bem-vindas.
 
 Para contribuir, crie uma branch para sua alteração, realize as
@@ -182,7 +178,7 @@ modificações e envie um Pull Request para análise.
 
 ## Segurança
 
-Caso encontre alguma vulnerabilidade de segurança no Juris Controller,
+Caso encontre alguma vulnerabilidade de segurança no Juris Audi,
 informe os responsáveis pelo projeto para que o problema possa ser
 analisado e corrigido.
 
