@@ -1,58 +1,198 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ⚖️ Juris Audi
 
+```{=html}
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+```
+`<img src="https://img.shields.io/badge/Laravel-13.24.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13.24.0">`{=html}
+`<img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3">`{=html}
+`<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">`{=html}
+`<img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3">`{=html}
+```{=html}
 </p>
+```
+```{=html}
+<p align="center">
+```
+Sistema web para gerenciamento e acompanhamento de processos jurídicos,
+desenvolvido para facilitar a organização de informações e atividades
+jurídicas.
+```{=html}
+</p>
+```
+## Sobre o Juris Controller
 
-## About Laravel
+O **Juris Controller** é uma aplicação web desenvolvida com Laravel,
+voltada ao gerenciamento de processos jurídicos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O sistema busca centralizar informações, facilitar o acompanhamento de
+processos e proporcionar uma experiência organizada e eficiente aos
+usuários.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Entre seus recursos e funcionalidades estão:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   Gerenciamento e cadastro de processos jurídicos.
+-   Edição, consulta e exclusão de processos.
+-   Autenticação e gerenciamento de usuários.
+-   Dashboard para visualização de informações.
+-   Organização de informações jurídicas.
+-   Interface web responsiva.
 
-## Learning Laravel
+## Tecnologias utilizadas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Backend
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+-   **PHP 8.3+** -- Linguagem de programação.
+-   **Laravel 13.24.0** -- Framework para desenvolvimento backend.
+-   **Composer** -- Gerenciador de dependências PHP.
+-   **Firebase PHP SDK (Kreait 8.4.0)** -- Integração com serviços
+    Firebase.
+-   **Guzzle 7.15.3** -- Cliente HTTP para comunicação com APIs.
+-   **PHPUnit 12.5.33** -- Framework de testes automatizados.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Frontend
 
-## Agentic Development
+-   **HTML5** -- Estrutura das páginas.
+-   **CSS3** -- Estilização das interfaces.
+-   **JavaScript** -- Interatividade.
+-   **Blade** -- Sistema de templates do Laravel.
+-   **Node.js 26.13.0** -- Ambiente de execução JavaScript.
+-   **NPM 12.2.1** -- Gerenciador de pacotes.
+-   **Vite 8.2.2** -- Ferramenta de compilação frontend.
+-   **Tailwind CSS 4.3.3** -- Framework CSS.
+-   **Laravel Vite Plugin 3.2.0** -- Integração do Laravel com Vite.
+-   **Concurrently 9.2.4** -- Execução simultânea de comandos.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Banco de dados
 
-```bash
-composer require laravel/boost --dev
+-   **PostgreSQL** -- Sistema de gerenciamento de banco de dados.
 
-php artisan boost:install
+## Dependências
+
+Para executar o projeto, é necessário possuir:
+
+-   PHP 8.3 ou superior.
+-   Composer.
+-   PostgreSQL.
+-   Node.js.
+-   NPM.
+-   Git.
+
+As dependências do backend são gerenciadas pelo arquivo `composer.json`,
+enquanto as dependências do frontend são gerenciadas pelo arquivo
+`package.json`.
+
+## Instalação e configuração
+
+### 1. Clonar o repositório
+
+``` bash
+git clone URL_DO_REPOSITORIO
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Entrar na pasta do projeto
 
-## Contributing
+``` bash
+cd Juris_Controller
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Instalar as dependências do backend
 
-## Code of Conduct
+``` bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Instalar as dependências do frontend
 
-## Security Vulnerabilities
+``` bash
+npm install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Configurar o ambiente
 
-## License
+Copie o arquivo de configuração:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+``` bash
+cp .env.example .env
+```
+
+Configure as variáveis de ambiente no arquivo `.env`, incluindo as
+credenciais de acesso ao banco PostgreSQL.
+
+### 6. Gerar a chave da aplicação
+
+``` bash
+php artisan key:generate
+```
+
+### 7. Executar as migrações
+
+``` bash
+php artisan migrate
+```
+
+### 8. Compilar os arquivos frontend
+
+``` bash
+npm run build
+```
+
+### 9. Iniciar o servidor
+
+``` bash
+php artisan serve
+```
+
+A aplicação estará disponível em:
+
+<http://127.0.0.1:8000>
+
+## Executando em ambiente de desenvolvimento
+
+Para iniciar o servidor frontend do Vite:
+
+``` bash
+npm run dev
+```
+
+Para executar os testes automatizados:
+
+``` bash
+php artisan test
+```
+
+## Aprendizado e documentação
+
+O projeto utiliza tecnologias e ferramentas com documentação oficial
+disponível:
+
+-   [Laravel](https://laravel.com/docs)
+-   [PHP](https://www.php.net/docs.php)
+-   [PostgreSQL](https://www.postgresql.org/docs/)
+-   [Tailwind CSS](https://tailwindcss.com/docs)
+-   [Vite](https://vite.dev/guide/)
+-   [Node.js](https://nodejs.org/docs/)
+-   [Composer](https://getcomposer.org/doc/)
+
+## Contribuição
+
+Contribuições e sugestões para melhorias no Juris Controller são
+bem-vindas.
+
+Para contribuir, crie uma branch para sua alteração, realize as
+modificações e envie um Pull Request para análise.
+
+## Segurança
+
+Caso encontre alguma vulnerabilidade de segurança no Juris Controller,
+informe os responsáveis pelo projeto para que o problema possa ser
+analisado e corrigido.
+
+Não compartilhe credenciais, senhas ou chaves de acesso nos arquivos
+públicos do repositório.
+
+## Licença
+
+Este projeto foi desenvolvido com finalidade acadêmica e de aprendizado.
+
+A licença de distribuição deverá ser definida pelos responsáveis pelo
+projeto.
