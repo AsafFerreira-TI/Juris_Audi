@@ -25,11 +25,11 @@
     <label>Tipo de processo</label>
     <select name="tipo_processo" class="form-control" required>
         <option value="">Selecione</option>
-        <option value="civel"          {{ $val('tipo_processo') == 'civel' ? 'selected' : '' }}>Cível</option>
-        <option value="trabalhista"    {{ $val('tipo_processo') == 'trabalhista' ? 'selected' : '' }}>Trabalhista</option>
-        <option value="familia"        {{ $val('tipo_processo') == 'familia' ? 'selected' : '' }}>Família</option>
-        <option value="execucao"       {{ $val('tipo_processo') == 'execucao' ? 'selected' : '' }}>Execução</option>
-        <option value="constitucional" {{ $val('tipo_processo') == 'constitucional' ? 'selected' : '' }}>Constitucional</option>
+        <option value="civel"          {{ $val('tipo_processo') == 'Civel' ? 'selected' : '' }}>Cível</option>
+        <option value="trabalhista"    {{ $val('tipo_processo') == 'Trabalhista' ? 'selected' : '' }}>Trabalhista</option>
+        <option value="criminal"        {{ $val('tipo_processo') == 'Criminal' ? 'selected' : '' }}>Criminal</option>
+        <option value="tributaria"       {{ $val('tipo_processo') == 'Tributaria' ? 'selected' : '' }}>Tributaria</option>
+        <option value="administrativa" {{ $val('tipo_processo') == 'Administrativa' ? 'selected' : '' }}>Administrativa</option>
     </select>
     @error('tipo_processo')
         <div class="text-danger small">{{ $message }}</div>
