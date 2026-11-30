@@ -54,6 +54,12 @@
                 </a>
                 </li>
                   <li class="nav-item">
+                    <li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('audiencias.create') ? 'active' : '' }}"
+       href="{{ route('audiencias.create') }}">
+        Cadastrar audiência
+    </a>
+</li>
     <a
         class="nav-link fw-medium {{ request()->routeIs('google-calendar.index') ? 'text-white border-bottom' : '' }}"
         href="{{ route('google-calendar.index') }}"

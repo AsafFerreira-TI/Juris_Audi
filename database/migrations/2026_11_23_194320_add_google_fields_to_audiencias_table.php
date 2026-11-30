@@ -8,19 +8,20 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('audiencias', function (Blueprint $table) {
-            $table->string('google_event_id')->nullable();
-            $table->unsignedInteger('duracao_minutos')->default(60);
-        });
+        if (!Schema::hasColumn('audiencias', 'duracao_minutos')) {
+            Schema::table('audiencias', function (Blueprint $table) {
+                $table->unsignedInteger('duracao_minutos')->default(60);
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('audiencias', function (Blueprint $table) {
-            $table->dropColumn([
-                'google_event_id',
-                'duracao_minutos',
-            ]);
-        });
+        if (Schema::hasColumn('audiencias', 'duracao_minutos')) {
+            Schema::table('audiencias', function (Blueprint $table) {
+                $table->dropColumn('duracao_minutos');
+            });
+        }
     }
 };
+

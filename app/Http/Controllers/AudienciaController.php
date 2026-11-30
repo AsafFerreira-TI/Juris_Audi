@@ -19,7 +19,7 @@ class AudienciaController extends Controller
     public function index()
     {
         $audiencias = Audiencias::with('processo')
-            ->where('id_adv', Auth::id())
+            ->where('id_advg', Auth::id())
             ->orderBy('data_audiencia')
             ->paginate(15);
 
@@ -31,7 +31,7 @@ class AudienciaController extends Controller
      */
     public function create()
     {
-        $processos = Processo::where('id_adv', Auth::id())
+        $processos = Processo::where('id_advg', Auth::id())
             ->orderBy('num_processo')
             ->get();
 
@@ -47,12 +47,12 @@ class AudienciaController extends Controller
     ) {
         $dados = $this->validarDados($request);
 
-        $processo = Processo::where('id_adv', Auth::id())
+        $processo = Processo::where('id_advg', Auth::id())
             ->findOrFail($dados['id_processo']);
 
         $audiencia = Audiencias::create([
             ...$dados,
-            'id_adv' => Auth::id(),
+            'id_advg' => Auth::id(),
         ]);
 
         try {
@@ -94,7 +94,7 @@ class AudienciaController extends Controller
     {
         $audiencia = $this->minhaAudiencia($id);
 
-        $processos = Processo::where('id_adv', Auth::id())
+        $processos = Processo::where('id_advg', Auth::id())
             ->orderBy('num_processo')
             ->get();
 
@@ -116,7 +116,7 @@ class AudienciaController extends Controller
 
         $dados = $this->validarDados($request);
 
-        Processo::where('id_adv', Auth::id())
+        Processo::where('id_advg', Auth::id())
             ->findOrFail($dados['id_processo']);
 
         $audiencia->update($dados);
@@ -189,7 +189,7 @@ class AudienciaController extends Controller
      */
     private function minhaAudiencia(string $id): Audiencias
     {
-        return Audiencias::where('id_adv', Auth::id())
+        return Audiencias::where('id_advg', Auth::id())
             ->findOrFail($id);
     }
 

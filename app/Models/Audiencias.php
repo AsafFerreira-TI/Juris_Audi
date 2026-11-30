@@ -18,7 +18,7 @@ class Audiencias extends Model
 
   protected $fillable = [
     'id_processo',
-    'id_adv',
+    'id_advg',
     'data_audiencia',
     'tipo_audiencia',
     'local_audiencia',
