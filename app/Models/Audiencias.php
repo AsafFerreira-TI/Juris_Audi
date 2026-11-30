@@ -8,13 +8,29 @@ class Audiencias extends Model
 {
     protected $table = 'audiencias';
 
-    protected $fillable = [
-        'id_processo',
-        'data_audiencia',
-        'tipo_audiencia',
-        'local_audiencia',
-        'status_audiencia',
-        'obs_audiencia',
-        'link_audiencia'
-    ];
+    public function processo()
+{
+    return $this->belongsTo(
+        Processo::class,
+        'id_processo'
+    );
+}
+
+  protected $fillable = [
+    'id_processo',
+    'id_adv',
+    'data_audiencia',
+    'tipo_audiencia',
+    'local_audiencia',
+    'status_audiencia',
+    'obs_audiencia',
+    'link_virtual',
+    'google_event_id',
+    'duracao_minutos',
+];
+
+protected $casts = [
+    'data_audiencia' => 'datetime',
+    'duracao_minutos' => 'integer',
+];
 }

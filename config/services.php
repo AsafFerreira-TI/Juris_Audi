@@ -36,12 +36,10 @@ return [
     ],
 
 'google_calendar' => [
-    'id' => env('GOOGLE_CALENDAR_ID'),
-
-    'credentials' => env(
-        'GOOGLE_CALENDAR_CREDENTIALS',
-        'storage/app/google-calendar/credentials.json'
-    ),
+    'credentials' => 'storage/app/google-calendar/credentials.json',
+    'id' => env('GOOGLE_CALENDAR_ID', 'primary'),
 ],
+
+
 
 ];

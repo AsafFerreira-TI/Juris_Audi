@@ -90,3 +90,10 @@ Route::middleware(['auth'])->group(function () {
     });
 
 });
+
+Route::middleware('auth')->group(function () {
+    Route::resource(
+        'audiencias',
+        \App\Http\Controllers\AudienciaController::class
+    );
+});
