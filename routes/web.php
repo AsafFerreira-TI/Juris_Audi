@@ -3,6 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+use Illuminate\Http\Request;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SobreController;
 use App\Http\Controllers\AuthController;
@@ -34,10 +35,12 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.st
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Verificação 2FA
+
+
 Route::get('/verificar-codigo', function () {
     if (!session()->has('usuario_2fa_id')) {
         return redirect()->route('login');
-    }
+}
 
     return view('auth.verificar-2fa');
 })->name('2fa.form');

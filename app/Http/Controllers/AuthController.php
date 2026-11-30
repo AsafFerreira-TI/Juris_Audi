@@ -70,15 +70,15 @@ class AuthController extends Controller
             return $this->enviarCodigo2FA($usuario);
         }
 
-        //if (Auth::attempt($credentials)) {
-            //$request->session()->regenerate();
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
 
-            //return $this->enviarCodigo2FA(Auth::user());
-            //return redirect()
-            //->route('processos.index')
-            //->with('sucesso', 'Login efetuado com sucesso!');
+            return $this->enviarCodigo2FA(Auth::user());
+            return redirect()
+            ->route('processos.index')
+            ->with('sucesso', 'Login efetuado com sucesso!');
 
-        //}
+        }
 
         return back()
             ->withErrors([
@@ -154,7 +154,7 @@ class AuthController extends Controller
             $request->codigo,
             $registro->codigo_hash
         )) {
-            return back()->withErrors([
+           return back()->withErrors([
                 'codigo' => 'Código inválido ou expirado.'
             ]);
         }

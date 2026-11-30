@@ -192,7 +192,11 @@
         Editar informações
 
     </a>
+<br>
+<form action="{{ route('logout') }}" method="post">
+    <input type="submit" value="Sair" class="editar-informacoes">
 
+</form>
 </div>
 
 @endsection
