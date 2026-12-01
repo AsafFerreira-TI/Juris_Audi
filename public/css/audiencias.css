@@ -1,0 +1,195 @@
+.audiencia-page {
+    background: #ffffff;
+    min-height: 80vh;
+    padding: 50px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.audiencia-container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.audiencia-header {
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.audiencia-tag {
+    color: #927000;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.audiencia-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111111;
+    margin: 10px 0;
+}
+
+.audiencia-header p {
+    color: #6b7280;
+    font-size: 15px;
+    margin: 0;
+}
+
+.audiencia-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.audiencia-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.audiencia-field.full {
+    grid-column: 1 / -1;
+}
+
+.audiencia-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.audiencia-field input,
+.audiencia-field select,
+.audiencia-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.audiencia-field input:focus,
+.audiencia-field select:focus,
+.audiencia-field textarea:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.15);
+}
+
+.audiencia-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.audiencia-field small {
+    color: #6b7280;
+}
+
+.audiencia-google {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-top: 30px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f8f9fa;
+}
+
+.audiencia-google i {
+    font-size: 30px;
+    color: #4285f4;
+}
+
+.audiencia-google strong {
+    font-size: 15px;
+    color: #222222;
+}
+
+.audiencia-google p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.audiencia-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 25px;
+    margin-top: 25px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.audiencia-btn-primary,
+.audiencia-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.audiencia-btn-primary {
+    background: #ffc107;
+    color: #111111;
+    border: 1px solid #ffc107;
+}
+
+.audiencia-btn-primary:hover {
+    background: #e5ac00;
+}
+
+.audiencia-btn-secondary {
+    background: #ffffff;
+    color: #333333;
+    border: 1px solid #d1d5db;
+}
+
+.audiencia-btn-secondary:hover {
+    background: #f3f4f6;
+    color: #111111;
+}
+
+@media (max-width: 650px) {
+
+    .audiencia-page {
+        padding: 25px 12px;
+    }
+
+    .audiencia-container {
+        padding: 22px;
+    }
+
+    .audiencia-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .audiencia-header h1 {
+        font-size: 26px;
+    }
+
+    .audiencia-actions {
+        flex-direction: column-reverse;
+    }
+
+    .audiencia-btn-primary,
+    .audiencia-btn-secondary {
+        width: 100%;
+    }
+}

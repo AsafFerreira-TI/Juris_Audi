@@ -2,12 +2,15 @@
 
 namespace App\Services;
 
+use App\Models\Audiencias;
+use Google\Service\Calendar\Event;
 use Carbon\CarbonImmutable;
 use Google\Client as GoogleClient;
 use Google\Service\Calendar;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Throwable;
+
 
 class GoogleCalendarService
 {
@@ -30,7 +33,7 @@ class GoogleCalendarService
         $client = new GoogleClient();
         $client->setApplicationName(config('app.name', 'Laravel'));
         $client->setAuthConfig($path);
-        $client->setScopes([Calendar::CALENDAR_READONLY]);
+        $client->setScopes([Calendar::CALENDAR]);
 
         return $client;
     }
@@ -205,4 +208,109 @@ private function timestampDoEvento(?string $data, string $timezone): int
         return 0;
     }
 }
+ private function montarEvento(Audiencias $audiencia): Event
+    {
+        $timezone = 'America/Sao_Paulo';
+
+        $inicio = CarbonImmutable::parse(
+            $audiencia->data_audiencia,
+            $timezone
+        )->setTimezone($timezone);
+
+        $fim = $inicio->addMinutes(
+            (int) $audiencia->duracao_minutos
+        );
+
+        return new Event([
+            'summary' => 'Audiência - ' . $audiencia->tipo_audiencia,
+
+            'description' => 'Audiência cadastrada no sistema.',
+
+            'visibility' => 'private',
+
+            'start' => [
+                'dateTime' => $inicio->toRfc3339String(),
+                'timeZone' => $timezone,
+            ],
+
+            'end' => [
+                'dateTime' => $fim->toRfc3339String(),
+                'timeZone' => $timezone,
+            ],
+
+            'reminders' => [
+                'useDefault' => false,
+                'overrides' => [
+                    [
+                        'method' => 'email',
+                        'minutes' => 1440,
+                    ],
+                    [
+                        'method' => 'popup',
+                        'minutes' => 15,
+                    ],
+                ],
+            ],
+        ]);
+    }
+
+    /**
+     * Cria um evento no Google Calendar.
+     */
+    public function createEvent(Audiencias $audiencia): string
+    {
+        $service = new Calendar($this->client());
+
+        $calendarId = config(
+            'services.google_calendar.id',
+            'primary'
+        );
+
+        $evento = $service->events->insert(
+            $calendarId,
+            $this->montarEvento($audiencia)
+        );
+
+        return $evento->getId();
+    }
+
+    /**
+     * Atualiza um evento existente.
+     */
+    public function updateEvent(
+        string $eventId,
+        Audiencias $audiencia
+    ): void {
+        $service = new Calendar($this->client());
+
+        $calendarId = config(
+            'services.google_calendar.id',
+            'primary'
+        );
+
+        $service->events->patch(
+            $calendarId,
+            $eventId,
+            $this->montarEvento($audiencia)
+        );
+    }
+
+    /**
+     * Exclui um evento do Google Calendar.
+     */
+    public function deleteEvent(string $eventId): void
+    {
+        $service = new Calendar($this->client());
+
+        $calendarId = config(
+            'services.google_calendar.id',
+            'primary'
+        );
+
+        $service->events->delete(
+            $calendarId,
+            $eventId
+        );
+    }
+
 }

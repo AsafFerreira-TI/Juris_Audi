@@ -38,6 +38,7 @@ Entre seus recursos e funcionalidades estão:
 
 -   **PHP 8.3+** -- Linguagem de programação.
 -   **Laravel 13.24.0** -- Framework para desenvolvimento backend.
+-   **Python 3.14.0** -- Linguagem de programação para webscrapping.
 -   **Composer** -- Gerenciador de dependências PHP.
 -   **Firebase PHP SDK (Kreait 8.4.0)** -- Integração com serviços
     Firebase.
@@ -66,6 +67,7 @@ Entre seus recursos e funcionalidades estão:
 Para executar o projeto, é necessário possuir:
 
 -   PHP 8.3 ou superior.
+-   Python 3.
 -   Composer.
 -   PostgreSQL.
 -   Node.js.
