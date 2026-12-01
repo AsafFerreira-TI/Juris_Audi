@@ -103,13 +103,12 @@ public function eventsForMonth(int $year, int $month): array
         );
     }
 
-    // 3. Ordenar por data de início (usando CarbonImmutable, robusto para dia inteiro)
-    usort($allItems, function (array $a, array $b): int {
-        $tsA = $this->timestampDoEvento($a['inicio'], $timezone);
-        $tsB = $this->timestampDoEvento($b['inicio'], $timezone);
-
-        return $tsA <=> $tsB;
-    });
+            // 3. Ordenar todos os eventos por data de início
+        usort($allItems, function (array $a, array $b): int {
+            $tsA = strtotime($a['inicio'] ?? '');
+            $tsB = strtotime($b['inicio'] ?? '');
+            return $tsA <=> $tsB;
+        });
 
     return $allItems;
 }
