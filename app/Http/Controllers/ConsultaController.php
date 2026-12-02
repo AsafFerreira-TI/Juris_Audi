@@ -14,7 +14,6 @@ use GuzzleHttp\Exception\RequestException;
 class ConsultaController extends Controller
 {
     private array $mapaTribunais = [
-        // Justiça Estadual
         '8.01' => 'tjac', '8.02' => 'tjal', '8.03' => 'tjap', '8.04' => 'tjam',
         '8.05' => 'tjba', '8.06' => 'tjce', '8.07' => 'tjdft', '8.08' => 'tjes',
         '8.09' => 'tjgo', '8.10' => 'tjma', '8.11' => 'tjmt', '8.12' => 'tjms',
@@ -23,11 +22,9 @@ class ConsultaController extends Controller
         '8.21' => 'tjrs', '8.22' => 'tjro', '8.23' => 'tjrr', '8.24' => 'tjsc',
         '8.25' => 'tjse', '8.26' => 'tjsp', '8.27' => 'tjto',
 
-        // Justiça Federal
         '4.01' => 'trf1', '4.02' => 'trf2', '4.03' => 'trf3',
         '4.04' => 'trf4', '4.05' => 'trf5', '4.06' => 'trf6',
 
-        // Justiça do Trabalho
         '5.01' => 'trt1', '5.02' => 'trt2', '5.03' => 'trt3', '5.04' => 'trt4',
         '5.05' => 'trt5', '5.06' => 'trt6', '5.07' => 'trt7', '5.08' => 'trt8',
         '5.09' => 'trt9', '5.10' => 'trt10', '5.11' => 'trt11', '5.12' => 'trt12',
@@ -35,7 +32,6 @@ class ConsultaController extends Controller
         '5.17' => 'trt17', '5.18' => 'trt18', '5.19' => 'trt19', '5.20' => 'trt20',
         '5.21' => 'trt21', '5.22' => 'trt22', '5.23' => 'trt23', '5.24' => 'trt24',
 
-        // Tribunais Superiores
         '3.00' => 'stj', '5.00' => 'tst', '6.00' => 'tse', '7.00' => 'stm',
     ];
 
@@ -67,7 +63,7 @@ class ConsultaController extends Controller
                 return back()->with('error', 'Não foi possível identificar automaticamente o tribunal. Selecione manualmente.');
             }
             $tribunal = $this->mapaTribunais[$codigoCnj];
-        
+
 
         $cacheKey = "datajud:{$tribunal}:{$numeroProcesso}";
 
@@ -77,10 +73,10 @@ class ConsultaController extends Controller
             $resultado = $this->executarBusca($numeroProcesso, $tribunal);
 
             if (!empty($resultado['erro'])) {
-                // Erro transitório: cache curto (10s) para evitar duplo-clique
+
                 Cache::put($cacheKey, $resultado, 10);
             } else {
-                // Sucesso ou "não encontrado" definitivo: 1h
+
                 Cache::put($cacheKey, $resultado, 3600);
             }
         }
@@ -96,13 +92,8 @@ class ConsultaController extends Controller
         ]);
     }
 
-    /**
-     * Executa a busca com Guzzle + cURL, retry agressivo e backoff
-     * exponencial com jitter para todos os tipos de erro transitório.
-     */
         private function executarBusca(string $numeroProcesso, string $tribunal): array
     {
-        // Impede que o PHP mate o script durante os sleeps do retry
         set_time_limit(0);
 
         $apiKey   = env('DATAJUD_API_KEY', 'APIKey cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw==');
@@ -216,14 +207,10 @@ class ConsultaController extends Controller
                 ]);
                 break;
 
-            // ---------------------------------------------------------
-            // CAPTURA UNIFICADA DE ERROS DE REDE (Guzzle)
-            // Pega NetworkTimeoutException, ConnectException, etc.
-            // ---------------------------------------------------------
+
             } catch (\GuzzleHttp\Exception\TransferException $e) {
                 $ultimoErro = 'A base pública do CNJ não respondeu a tempo.';
 
-                // Tenta extrair o contexto do cURL se for uma exceção que tenha isso
                 $context = [];
                 if (method_exists($e, 'getHandlerContext')) {
                     $context = $e->getHandlerContext();
@@ -239,7 +226,6 @@ class ConsultaController extends Controller
                 ]);
 
                 if ($currentAttempt < $maxAttempts) {
-                    // Backoff para timeout: 10s, 20s, 30s, 40s
                     $wait = (10 * $currentAttempt) + rand(2, 5);
                     sleep($wait);
                     continue;
@@ -247,7 +233,6 @@ class ConsultaController extends Controller
                 break;
 
             } catch (\Throwable $e) {
-                // Erro inesperado que NÃO é de rede (ex: bug no código, erro de sintaxe)
                 Log::error('DataJud erro inesperado', [
                     'message' => $e->getMessage(),
                     'class'   => get_class($e),

@@ -13,9 +13,7 @@ use Throwable;
 
 class AudienciaController extends Controller
 {
-    /**
-     * Lista as audiências do advogado logado.
-     */
+
     public function index()
     {
         $audiencias = Audiencias::with('processo')
@@ -26,9 +24,6 @@ class AudienciaController extends Controller
         return view('audiencias.index', compact('audiencias'));
     }
 
-    /**
-     * Exibe o formulário de cadastro.
-     */
     public function create()
     {
         $processos = Processo::where('id_advg', Auth::id())
@@ -38,9 +33,6 @@ class AudienciaController extends Controller
         return view('audiencias.create', compact('processos'));
     }
 
-    /**
-     * Cadastra e sincroniza automaticamente.
-     */
     public function store(
         Request $request,
         GoogleCalendarService $calendar
@@ -77,9 +69,6 @@ class AudienciaController extends Controller
         }
     }
 
-    /**
-     * Exibe uma audiência.
-     */
     public function show(string $id)
     {
         $audiencia = $this->minhaAudiencia($id);
@@ -87,9 +76,6 @@ class AudienciaController extends Controller
         return view('audiencias.show', compact('audiencia'));
     }
 
-    /**
-     * Exibe o formulário de edição.
-     */
     public function edit(string $id)
     {
         $audiencia = $this->minhaAudiencia($id);
@@ -104,9 +90,6 @@ class AudienciaController extends Controller
         );
     }
 
-    /**
-     * Atualiza a audiência e o evento Google.
-     */
     public function update(
         Request $request,
         string $id,
@@ -150,9 +133,6 @@ class AudienciaController extends Controller
         }
     }
 
-    /**
-     * Exclui o evento Google e a audiência.
-     */
     public function destroy(
         string $id,
         GoogleCalendarService $calendar
@@ -184,18 +164,12 @@ class AudienciaController extends Controller
         }
     }
 
-    /**
-     * Busca somente audiências do advogado logado.
-     */
     private function minhaAudiencia(string $id): Audiencias
     {
         return Audiencias::where('id_advg', Auth::id())
             ->findOrFail($id);
     }
 
-    /**
-     * Valida os dados do formulário.
-     */
     private function validarDados(Request $request): array
     {
         return $request->validate([

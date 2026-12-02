@@ -26,7 +26,6 @@
 
                 <div class="row">
 
-                    {{-- Nome --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Nome completo *</label>
                         <input
@@ -42,7 +41,6 @@
                         @enderror
                     </div>
 
-                    {{-- CPF --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">CPF *</label>
                         <input
@@ -58,7 +56,6 @@
                         @enderror
                     </div>
 
-                    {{-- E-mail --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">E-mail</label>
                         <input
@@ -73,7 +70,6 @@
                         @enderror
                     </div>
 
-                    {{-- Telefone --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Telefone *</label>
                         <input
@@ -89,7 +85,6 @@
                         @enderror
                     </div>
 
-                    {{-- Data de nascimento --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Data de nascimento</label>
                         <input
@@ -103,7 +98,6 @@
                         @enderror
                     </div>
 
-                    {{-- Endereço --}}
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Endereço</label>
                         <input

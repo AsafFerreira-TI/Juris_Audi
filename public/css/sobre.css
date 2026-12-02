@@ -10,7 +10,6 @@ body {
     width: 100%;
 }
 
-/* Início */
 .sobre {
     position: relative;
 
@@ -69,7 +68,6 @@ body {
     max-width: 550px;
 }
 
-/* part2 */
 .sobre1 {
     position: relative;
     width: 100%;
@@ -98,11 +96,6 @@ body {
 
     gap: 80px;
 }
-
-
-/* =========================
-   TEXTO
-========================= */
 
 .sobre1-texto {
     flex: 1;
@@ -144,9 +137,6 @@ body {
 
     margin: 0;
 }
-
-
-/* CARDS */
 
 .sobre1-card {
     width: 800px;
@@ -212,11 +202,6 @@ body {
     color: #555;
 }
 
-
-/* =========================
-   RESPONSIVO
-========================= */
-
 @media (max-width: 1000px) {
 
     .sobre1-conteudo {
@@ -269,8 +254,6 @@ body {
     }
 }
 
-/* Parte 3 */
-
 .time {
     width: 100%;
     max-width: 1400px;
@@ -290,8 +273,6 @@ body {
 
     overflow: hidden;
 }
-
-/* TEXTO */
 
 .time-intro {
     width: 45%;
@@ -323,8 +304,6 @@ body {
     font-weight: 500;
 }
 
-/* IMAGEM */
-
 .time-card {
     width: 80%;
     height: 360px;
@@ -345,7 +324,6 @@ body {
     object-position: center;
 }
 
-/* Container pai que envolve todos os .numero-item */
 .numeros-container {
     width: 100%;
     max-width: 1400px;
@@ -362,8 +340,6 @@ body {
     overflow: hidden;
 }
 
-
-/* Título */
 .numeros-intro {
     width: 100%;
     margin-bottom: 20px;
@@ -378,8 +354,6 @@ body {
     font-weight: 700;
 }
 
-
-/* Área dos valores */
 .numeros-itens {
     width: 100%;
 
@@ -388,8 +362,6 @@ body {
     justify-content: space-between;
 }
 
-
-/* Item individual */
 .numero-item {
     display: flex;
     align-items: center;
@@ -403,14 +375,10 @@ body {
     border-right: 1px solid #555;
 }
 
-
-/* Remove a linha do último */
 .numero-item:last-child {
     border-right: none;
 }
 
-
-/* Ícone */
 .numero-icone {
     width: 50px;
     height: 50px;
@@ -429,8 +397,6 @@ body {
     object-fit: contain;
 }
 
-
-/* Texto */
 .numero-texto {
     display: flex;
     flex-direction: column;

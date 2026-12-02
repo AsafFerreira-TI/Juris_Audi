@@ -56,7 +56,6 @@
 
 @if(isset($processo) && !empty($processo))
     @php
-        // ===== Extração de tipo_processo a partir da Classe Judicial =====
         $classeNome = mb_strtolower($processo['classe']['nome'] ?? '', 'UTF-8');
         $tipoProcesso = '';
         if (str_contains($classeNome, 'cível') || str_contains($classeNome, 'civel')) {
@@ -71,7 +70,6 @@
             $tipoProcesso = 'constitucional';
         }
 
-        // ===== Extração de comarca a partir do Órgão Julgador =====
         $orgaoNome = $processo['orgaoJulgador']['nome'] ?? '';
         $comarca = '';
         if (preg_match('/Comarca\s+de\s+([^\/\-,]+)/i', $orgaoNome, $m)) {
@@ -80,7 +78,6 @@
             $comarca = trim($m[1]);
         }
 
-        // ===== Extração de status_processo a partir dos movimentos =====
         $statusProcesso = 'andamento';
         $movimentos = $processo['movimentos'] ?? [];
         $codigosEncerramento = [22, 246]; // Baixa Definitiva, Arquivamento

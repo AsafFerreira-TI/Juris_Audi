@@ -13,10 +13,6 @@ return new class extends Migration
                 if (!Schema::hasColumn('audiencias', 'google_event_id')) {
                     $table->string('google_event_id')->nullable();
                 }
-                // Se houver outros campos do Google nessa migration, faça a mesma verificação:
-                // if (!Schema::hasColumn('audiencias', 'outro_campo')) {
-                //     $table->...('outro_campo')->nullable();
-                // }
             });
         }
     }

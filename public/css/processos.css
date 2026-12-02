@@ -4,10 +4,6 @@
         color: #222;
     }
 
-    /* =========================
-       HERO
-    ========================= */
-
 
     .processos-hero-content {
         width: 100%;
@@ -45,9 +41,6 @@
         margin: 0;
     }
 
-    /* =========================
-       CONTAINER
-    ========================= */
 
     .processos-container {
         max-width: 1200px;
@@ -55,9 +48,6 @@
         padding: 25px 20px 50px;
     }
 
-    /* =========================
-       CARDS
-    ========================= */
 
     .processos-stats {
         display: grid;
@@ -108,9 +98,6 @@
         color: #dc3545;
     }
 
-    /* =========================
-       FILTROS
-    ========================= */
 
     .filtros {
         background: #fafafa;
@@ -167,9 +154,6 @@
         color: white;
     }
 
-    /* =========================
-       TÍTULO DA LISTA
-    ========================= */
 
     .lista-header {
         margin-bottom: 15px;
@@ -187,9 +171,6 @@
         margin: 0;
     }
 
-    /* =========================
-       TABELA
-    ========================= */
 
     .tabela-processos {
         border: 1px solid #e5e5e5;
@@ -250,9 +231,6 @@
         margin-right: 7px;
     }
 
-    /* =========================
-       STATUS
-    ========================= */
 
     .status {
         display: inline-block;
@@ -278,9 +256,6 @@
         color: #d52c39;
     }
 
-    /* =========================
-       AÇÕES
-    ========================= */
 
     .acoes {
         display: flex;
@@ -301,9 +276,6 @@
         color: #c89000;
     }
 
-    /* =========================
-       PAGINAÇÃO
-    ========================= */
 
     .paginacao {
         display: flex;
@@ -338,9 +310,6 @@
         border-color: #c89000;
     }
 
-    /* =========================
-       CTA
-    ========================= */
 
     .novo-processo-banner {
         background:
@@ -376,9 +345,6 @@
         color: #ccc;
     }
 
-    /* =========================
-       RESPONSIVO
-    ========================= */
 
     @media (max-width: 1000px) {
         .processos-stats {

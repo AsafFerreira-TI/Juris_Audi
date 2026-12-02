@@ -1,13 +1,10 @@
-{{-- resources/views/partials/navbar.blade.php --}}
 
-{{-- NAVBAR PRINCIPAL --}}
+
 <nav class="navbar navbar-dark bg-black border-bottom border-dark py-3">
     <div class="container-fluid px-lg-5">
 
-        {{-- ESQUERDA: MENU MOBILE + LOGO --}}
         <div class="d-flex align-items-center">
 
-            {{-- Botão aparece apenas em telas pequenas --}}
             <button
                 class="navbar-toggler border-0 p-0 me-3 d-lg-none"
                 type="button"
@@ -19,7 +16,6 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            {{-- LOGO --}}
             <a
                 class="navbar-brand fs-4 fw-bold fst-italic tracking-wide text-white m-0"
                 href="{{ route('home') }}"
@@ -29,11 +25,8 @@
 
         </div>
 
-
-        {{-- DIREITA: NAVEGAÇÃO + ÍCONES --}}
         <div class="d-flex align-items-center gap-3">
 
-            {{-- LINKS: aparecem apenas no desktop --}}
             <ul class="navbar-nav flex-row align-items-center gap-4 d-none d-lg-flex">
 
                <li class="nav-item">
@@ -100,8 +93,6 @@
 
             </ul>
 
-
-            {{-- NOTIFICAÇÕES --}}
             <a
                 href="#"
                 class="text-white position-relative fs-5 text-decoration-none navbar-icon"
@@ -119,8 +110,6 @@
                 </span>
             </a>
 
-
-            {{-- PERFIL --}}
             @auth
             <a
                 href="{{ route('perfil') }}"
@@ -144,10 +133,7 @@
 
     </div>
 
-
-    <!-- NAVEGAÇÃO E ÍCONES -->
     <div class="collapse navbar-collapse" id="navbarConteudo">
-      <!-- Links Principais (Centralizados/Alinhados à Direita) -->
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 my-2 my-lg-0">
         <li class="nav-item">
           <a class="nav-link active text-white fw-medium border-bottom border-warning border-2 pb-1" href="{{ route('home') }}">Início</a>
@@ -166,9 +152,7 @@
         </li>
       </ul>
 
-      <!-- Ícones de Ação (Notificação com Badge + Perfil) -->
       <div class="d-flex align-items-center gap-3 ms-lg-4 pt-2 pt-lg-0">
-        <!-- Notificação -->
         <a href="#" class="text-white position-relative fs-5 text-decoration-none">
           <i class="bi bi-bell"></i>
           <span class="position-absolute top-0 start-100 translate-middle p-1 bg-warning border border-dark rounded-circle">
@@ -176,7 +160,6 @@
           </span>
         </a>
 
-        <!-- Perfil de Usuário -->
         <a href="#" class="text-white fs-4 text-decoration-none">
           <i class="bi bi-person-circle"></i>
         </a>
@@ -196,7 +179,6 @@
     aria-labelledby="menuLateralLabel"
 >
 
-    {{-- CABEÇALHO --}}
     <div class="offcanvas-header border-bottom border-secondary px-4 py-3">
 
         <a
@@ -207,7 +189,6 @@
             AUDI
         </a>
 
-        {{-- BOTÃO FECHAR --}}
         <button
             type="button"
             class="btn-close btn-close-white"
@@ -217,11 +198,8 @@
 
     </div>
 
-
-    {{-- CONTEÚDO --}}
     <div class="offcanvas-body p-4 d-flex flex-column">
 
-        {{-- NAVEGAÇÃO --}}
         <div>
 
             <p class="text-uppercase text-secondary small fw-bold mb-3">
@@ -230,7 +208,6 @@
 
             <div class="list-group list-group-flush gap-2">
 
-                {{-- INÍCIO --}}
                 <a
                     href="{{ route('home') }}"
                     class="list-group-item list-group-item-action border-0 rounded-3 fw-semibold py-3
@@ -242,8 +219,6 @@
                     Início
                 </a>
 
-
-                {{-- SERVIÇOS --}}
                 <a
                     href="{{ route('servicos') }}"
                     class="list-group-item list-group-item-action border-0 rounded-3 py-3
@@ -255,8 +230,6 @@
                     Serviços
                 </a>
 
-
-                {{-- SOBRE --}}
                 <a
                     href="{{ route('sobre') }}"
                     class="list-group-item list-group-item-action border-0 rounded-3 py-3
@@ -268,16 +241,44 @@
                     Sobre
                 </a>
 
+                <a
+                    href="{{ route('consulta.index') }}"
+                    class="list-group-item list-group-item-action border-0 rounded-3 py-3
+                    {{ request()->routeIs('consulta.index')
+                        ? 'bg-warning text-dark'
+                        : 'bg-transparent text-white' }}"
+                >
+                    <i class="bi me-3"></i>
+                    Consulta
+                </a>
+
+                <a
+                    href="{{ route('processos.index') }}"
+                    class="list-group-item list-group-item-action border-0 rounded-3 py-3
+                    {{ request()->routeIs('processos.index')
+                        ? 'bg-warning text-dark'
+                        : 'bg-transparent text-white' }}"
+                >
+                    <i class="bi me-3"></i>
+                    Processos
+                </a>
+
+                <a
+                    href="{{ route('audiencias.create') }}"
+                    class="list-group-item list-group-item-action border-0 rounded-3 py-3
+                    {{ request()->routeIs('audiencias.create')
+                        ? 'bg-warning text-dark'
+                        : 'bg-transparent text-white' }}"
+                >
+                    <i class="bi me-3"></i>
+                    Cadastrar audiência
+                </a>
             </div>
 
         </div>
 
-
-        {{-- DIVISÓRIA --}}
         <hr class="border-secondary my-4">
 
-
-        {{-- CONTA --}}
         <div>
 
             <p class="text-uppercase text-secondary small fw-bold mb-3">
@@ -286,7 +287,6 @@
 
             <div class="list-group list-group-flush gap-2">
 
-                {{-- NOTIFICAÇÕES --}}
                 <a
                     href="#notificacoes"
                     class="list-group-item list-group-item-action bg-transparent text-white border-0 rounded-3 py-3"
@@ -303,8 +303,6 @@
 
         </div>
 
-
-        {{-- ÁREA INFERIOR --}}
     <div class="mt-auto pt-4 border-top border-secondary">
 
         <div class="d-flex align-items-center">

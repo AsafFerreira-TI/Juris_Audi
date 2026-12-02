@@ -8,9 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class ProcessoController extends Controller
 {
-    /**
-     * Centraliza a busca apenas para os processos do advogado logado.
-     */
     private function meusProcessos()
     {
         return Processo::where('id_advg', Auth::id());
@@ -53,7 +50,6 @@ class ProcessoController extends Controller
 
         $processos = $query->paginate(10)->withQueryString();
 
-        // Contadores filtrados apenas para o advogado logado
         $totalProcessos = $this->meusProcessos()->count();
         $emAndamento    = $this->meusProcessos()->where('status_processo', 'andamento')->count();
         $concluidos     = $this->meusProcessos()->where('status_processo', 'concluido')->count();

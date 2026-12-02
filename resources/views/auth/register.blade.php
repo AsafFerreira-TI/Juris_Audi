@@ -11,7 +11,6 @@
         <h1>Criar conta</h1>
         @csrf
 
-        {{-- Nome --}}
         <div class="mb-3">
             <label class="form-label">Nome Completo</label>
             <input
@@ -26,7 +25,6 @@
             @enderror
         </div>
 
-        {{-- E-mail --}}
         <div class="mb-3">
             <label class="form-label">E-mail</label>
             <input
@@ -41,7 +39,6 @@
             @enderror
         </div>
 
-        {{-- OAB --}}
         <div class="mb-3">
             <label class="form-label">OAB</label>
             <input
@@ -56,7 +53,6 @@
             @enderror
         </div>
 
-        {{-- CPF --}}
         <div class="mb-3">
             <label class="form-label">CPF</label>
             <input
@@ -71,7 +67,6 @@
             @enderror
         </div>
 
-        {{-- Telefone --}}
         <div class="mb-3">
             <label class="form-label">Telefone</label>
             <input
@@ -86,7 +81,6 @@
             @enderror
         </div>
 
-        {{-- Senha --}}
         <div class="mb-3">
             <label class="form-label">Senha</label>
             <input
@@ -100,7 +94,6 @@
             @enderror
         </div>
 
-        {{-- Confirmar senha --}}
         <div class="mb-3">
             <label class="form-label">Confirmar senha</label>
             <input

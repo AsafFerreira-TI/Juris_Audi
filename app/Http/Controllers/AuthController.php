@@ -37,7 +37,7 @@ class AuthController extends Controller
             'telefone_advg' => $dados['telefone_advg'],
             'password' => Hash::make($dados['password']),
         ]);
-        // Enviar email de boas-vindas
+
         Mail::to($dados['email_advg'])
             ->send(new BemVindoMail($dados['nome_advg']));
 
@@ -64,7 +64,6 @@ class AuthController extends Controller
 
             $usuario = Auth::user();
 
-            // Envia o código de autenticação
             //Auth::logout();
 
            // return $this->enviarCodigo2FA($usuario);

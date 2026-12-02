@@ -27,7 +27,6 @@
                         overflow: hidden;
                     ">
 
-                    <!-- CABEÇALHO -->
                     <tr>
                         <td align="center"
                             style="
@@ -58,7 +57,6 @@
                         </td>
                     </tr>
 
-                    <!-- CONTEÚDO -->
                     <tr>
                         <td style="padding: 40px 35px 20px;">
 
@@ -91,7 +89,6 @@
                                 código de segurança abaixo.
                             </p>
 
-                            <!-- CÓDIGO -->
                             <table width="100%" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td align="center"
@@ -126,7 +123,6 @@
                                 </tr>
                             </table>
 
-                            <!-- AVISO -->
                             <p style="
                                 margin: 25px 0 10px;
                                 color: #444444;
@@ -154,7 +150,6 @@
                         </td>
                     </tr>
 
-                    <!-- RODAPÉ -->
                     <tr>
                         <td align="center"
                             style="

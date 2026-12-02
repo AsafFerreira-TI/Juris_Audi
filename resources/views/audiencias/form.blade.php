@@ -12,8 +12,6 @@
 
 <div class="audiencia-grid">
 
-    {{-- Processo --}}
-
     <div class="audiencia-field full">
 
         <label for="id_processo">
@@ -43,8 +41,6 @@
 
     </div>
 
-    {{-- Tipo --}}
-
     <div class="audiencia-field full">
 
         <label for="tipo_audiencia">
@@ -73,8 +69,6 @@
 
     </div>
 
-    {{-- Data e horário --}}
-
     <div class="audiencia-field">
 
         <label for="data_audiencia">
@@ -90,8 +84,6 @@
         >
 
     </div>
-
-    {{-- Duração --}}
 
     <div class="audiencia-field">
 
@@ -111,8 +103,6 @@
         >
 
     </div>
-
-    {{-- Status --}}
 
     <div class="audiencia-field">
 
@@ -139,8 +129,6 @@
 
     </div>
 
-    {{-- Local --}}
-
     <div class="audiencia-field">
 
         <label for="local_audiencia">
@@ -158,8 +146,6 @@
 
     </div>
 
-    {{-- Link virtual --}}
-
     <div class="audiencia-field full">
 
         <label for="link_virtual">
@@ -176,8 +162,6 @@
         >
 
     </div>
-
-    {{-- Observações --}}
 
     <div class="audiencia-field full">
 
