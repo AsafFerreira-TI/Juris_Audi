@@ -66,13 +66,13 @@ class AuthController extends Controller
 
             //Auth::logout();
 
-           // return $this->enviarCodigo2FA($usuario);
+            //return $this->enviarCodigo2FA($usuario);
         }
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-           // return $this->enviarCodigo2FA(Auth::user());
+            //return $this->enviarCodigo2FA(Auth::user());
             return redirect()
             ->route('processos.index')
             ->with('sucesso', 'Login efetuado com sucesso!');
@@ -95,7 +95,7 @@ class AuthController extends Controller
     {
         Auth::logout();
         $request->session()->invalidate();
-      //  $request->session()->regenerateToken();
+        //$request->session()->regenerateToken();
 
         return redirect('/login');
     }

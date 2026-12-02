@@ -33,7 +33,7 @@
                 @auth
                 <li class="nav-item">
                     <a
-                        class="nav-link fw-medium {{ request()->routeIs('processos.index') ? 'text-white border-bottom border-warning border-2 pb-1' : 'text-secondary' }}"
+                        class="nav-link {{ request()->routeIs('processos.index') ? 'text-white border-bottom border-warning border-2 pb-1' : 'text-secondary' }}"
                         href="{{ route('processos.index') }}"
                     >
                         Processos
@@ -41,25 +41,25 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link fw-medium {{ request()->routeIs('consulta.index') ? 'text-white border-bottom border-warning border-2 pb-1' : 'text-secondary' }}"
-                    href="{{ route('consulta.index') }}">
-                Consulta
-                </a>
+                    <a class="nav-link {{ request()->routeIs('consulta.index') ? 'text-white border-bottom border-warning border-2 pb-1' : 'text-secondary' }}"
+                        href="{{ route('consulta.index') }}">
+                        Consulta
+                    </a>
                 </li>
-                  <li class="nav-item">
-                    <li class="nav-item">
-    <a class="nav-link {{ request()->routeIs('audiencias.create') ? 'active' : '' }}"
-       href="{{ route('audiencias.create') }}">
-        Cadastrar audiência
-    </a>
-</li>
-    <a
-        class="nav-link fw-medium {{ request()->routeIs('google-calendar.index') ? 'text-white border-bottom' : '' }}"
-        href="{{ route('google-calendar.index') }}"
-    >
-        Calendário
-    </a>
-</li>
+
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('audiencias.create') ? 'text-white border-bottom border-warning border-2 pb-1' : 'text-secondary' }}"
+                        href="{{ route('audiencias.create') }}">
+                        Cadastrar audiência
+                    </a>
+                </li>
+                <li>
+                    <a
+                        class="nav-link {{ request()->routeIs('google-calendar.index') ? 'text-white border-bottom border-warning border-2 pb-1' : 'text-secondary' }}"
+                        href="{{ route('google-calendar.index') }}">
+                        Calendário
+                    </a>
+                </li>
 
                 @else
                 <li class="nav-item">

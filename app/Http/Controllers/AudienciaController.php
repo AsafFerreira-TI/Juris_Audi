@@ -15,14 +15,18 @@ class AudienciaController extends Controller
 {
 
     public function index()
-    {
-        $audiencias = Audiencias::with('processo')
-            ->where('id_advg', Auth::id())
-            ->orderBy('data_audiencia')
-            ->paginate(15);
+{
+    $audiencias = Audiencias::with('processo')
+        ->where('id_advg', Auth::id())
+        ->orderBy('data_audiencia')
+        ->paginate(15);
 
-        return view('audiencias.index', compact('audiencias'));
-    }
+    $processos = Processo::where('id_advg', Auth::id())
+        ->orderBy('num_processo')
+        ->get();
+
+    return view('audiencias.create', compact('audiencias', 'processos'));
+}
 
     public function create()
     {
