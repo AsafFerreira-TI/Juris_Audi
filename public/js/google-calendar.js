@@ -65,7 +65,7 @@
         });
     }
 
-    function renderCalendar() {
+        function renderCalendar() {
         monthTitle.textContent = `${monthNames[month - 1]} de ${year}`;
         monthSelect.value = String(month);
         daysGrid.replaceChildren();
@@ -87,7 +87,18 @@
             button.className = 'gcal-day';
             button.dataset.day = String(day);
             button.setAttribute('aria-label', `${day} de ${monthNames[month - 1]}, ${dayEvents.length} evento(s)`);
-            if (dayEvents.length) button.classList.add('has-events');
+
+            if (dayEvents.length) {
+                button.classList.add('has-events');
+
+                // --- INÍCIO DO ALERTA: Múltiplos eventos no mesmo dia ---
+                if (dayEvents.length >= 2) {
+                    button.classList.add('has-multiple-events');
+                    button.title = "Atenção: Múltiplos eventos/audiências neste dia!";
+                }
+                // --- FIM DO ALERTA ---
+            }
+
             if (selectedDay === day) button.classList.add('is-selected');
 
             const number = document.createElement('span');
@@ -98,7 +109,15 @@
             if (dayEvents.length) {
                 const indicator = document.createElement('span');
                 indicator.className = 'gcal-day-indicator';
-                indicator.textContent = dayEvents.length === 1 ? '1 evento' : `${dayEvents.length} eventos`;
+
+                // --- INÍCIO DO ALERTA: Texto do indicador ---
+                if (dayEvents.length >= 2) {
+                    indicator.textContent = `⚠️ ${dayEvents.length} eventos`; // Adiciona o ícone
+                } else {
+                    indicator.textContent = '1 evento';
+                }
+                // --- FIM DO ALERTA ---
+
                 button.appendChild(indicator);
             }
 
@@ -140,7 +159,7 @@
         parent.appendChild(row);
     }
 
-    function renderDetails(day) {
+        function renderDetails(day) {
         detailsTitle.textContent = `Eventos de ${day} de ${monthNames[month - 1]} de ${year}`;
         detailsContent.replaceChildren();
         const list = eventsOnDay(day);
@@ -152,6 +171,20 @@
             detailsContent.appendChild(empty);
             return;
         }
+
+        // --- INÍCIO DO ALERTA NO PAINEL LATERAL ---
+        if (list.length >= 2) {
+            const alertBox = document.createElement('div');
+            alertBox.style.backgroundColor = '#fff3cd';
+            alertBox.style.color = '#856404';
+            alertBox.style.padding = '12px';
+            alertBox.style.borderRadius = '8px';
+            alertBox.style.marginBottom = '15px';
+            alertBox.style.border = '1px solid #ffc107';
+            alertBox.innerHTML = `<strong>⚠️ Atenção:</strong> Existem ${list.length} eventos agendados para este dia. Verifique possíveis conflitos de horário.`;
+            detailsContent.appendChild(alertBox);
+        }
+        // --- FIM DO ALERTA ---
 
         list.forEach(event => {
             const article = document.createElement('article');

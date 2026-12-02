@@ -534,4 +534,47 @@ TABELA DE PROCESSOS
 
 </div>
 
+@if($mensagemConflito || $mensagemProxima)
+    <!-- Container dos Toasts -->
+    <div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;">
+
+        @if($mensagemConflito)
+            <div class="custom-toast" style="background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 15px 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 10px; font-weight: bold; transform: translateX(150%); transition: transform 0.3s ease-in-out;">
+                <span style="font-size: 20px;">⚠️</span>
+                {{ $mensagemConflito }}
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; cursor: pointer; font-size: 16px; margin-left: 10px; color: #721c24;">✖</button>
+            </div>
+        @endif
+
+        @if($mensagemProxima)
+            <div class="custom-toast" style="background-color: #cce5ff; color: #004085; border: 1px solid #b8daff; padding: 15px 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 10px; font-weight: bold; transform: translateX(150%); transition: transform 0.3s ease-in-out;">
+                <span style="font-size: 20px;">📅</span>
+                {{ $mensagemProxima }}
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; cursor: pointer; font-size: 16px; margin-left: 10px; color: #004085;">✖</button>
+            </div>
+        @endif
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toasts = document.querySelectorAll('.custom-toast');
+
+            // Faz os toasts deslizarem para a tela
+            setTimeout(() => {
+                toasts.forEach(toast => {
+                    toast.style.transform = 'translateX(0)';
+                });
+            }, 500);
+
+            // Remove automaticamente após 10 segundos
+            setTimeout(() => {
+                toasts.forEach(toast => {
+                    toast.style.transform = 'translateX(150%)';
+                    setTimeout(() => toast.remove(), 300); // Espera a animação terminar para remover
+                });
+            }, 10000);
+        });
+    </script>
+@endif
 @endsection

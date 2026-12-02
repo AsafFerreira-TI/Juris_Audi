@@ -22,7 +22,7 @@ class ConsultaController extends Controller
         '8.21' => 'tjrs', '8.22' => 'tjro', '8.23' => 'tjrr', '8.24' => 'tjsc',
         '8.25' => 'tjse', '8.26' => 'tjsp', '8.27' => 'tjto',
 
-        '4.01' => 'trf1', '4.02' => 'trf2', '4.03' => 'trf3',
+       '4.01' => 'trf1', '4.02' => 'trf2', '4.03' => 'trf3',
         '4.04' => 'trf4', '4.05' => 'trf5', '4.06' => 'trf6',
 
         '5.01' => 'trt1', '5.02' => 'trt2', '5.03' => 'trt3', '5.04' => 'trt4',
@@ -92,9 +92,9 @@ class ConsultaController extends Controller
         ]);
     }
 
-        private function executarBusca(string $numeroProcesso, string $tribunal): array
+    private function executarBusca(string $numeroProcesso, string $tribunal): array
     {
-        set_time_limit(0);
+                set_time_limit(0);
 
         $apiKey   = env('DATAJUD_API_KEY', 'APIKey cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw==');
         $endpoint = "https://api-publica.datajud.cnj.jus.br/api_publica_{$tribunal}/_search";
@@ -126,11 +126,11 @@ class ConsultaController extends Controller
             $currentAttempt++;
 
             try {
-                $response = $client->post($endpoint, [
+                    $response = $client->post($endpoint, [
                     'headers' => [
-                        'Authorization' => $apiKey,
-                        'Content-Type'  => 'application/json',
-                        'Accept'        => 'application/json',
+                    'Authorization' => $apiKey,
+                    'Content-Type'  => 'application/json',
+                    'Accept'        => 'application/json',
                     ],
                     'json' => $payload,
                 ]);
@@ -181,7 +181,7 @@ class ConsultaController extends Controller
                 $retryable = in_array($status, [429, 500, 502, 503, 504], true);
 
                 if ($retryable && $currentAttempt < $maxAttempts) {
-                    $base = ($status === 429) ? 10 : 4;
+                     $base = ($status === 429) ? 10 : 4;
                     $wait = ($base * (2 ** ($currentAttempt - 1))) + rand(2, 5);
 
                     Log::warning("DataJud HTTP {$status} - retry em {$wait}s", [
@@ -194,7 +194,7 @@ class ConsultaController extends Controller
                     continue;
                 }
 
-                if ($status === 429) {
+                 if ($status === 429) {
                     $ultimoErro = 'A base pública do CNJ está saturada (429).';
                 } else {
                     $ultimoErro = "A base pública do CNJ retornou erro {$status}.";
@@ -226,7 +226,7 @@ class ConsultaController extends Controller
                 ]);
 
                 if ($currentAttempt < $maxAttempts) {
-                    $wait = (10 * $currentAttempt) + rand(2, 5);
+                                   $wait = (10 * $currentAttempt) + rand(2, 5);
                     sleep($wait);
                     continue;
                 }
@@ -251,7 +251,7 @@ class ConsultaController extends Controller
 
         return [
             'erro'     => true,
-            'mensagem' => "A base pública do CNJ está instável no momento ({$ultimoErro}). Isso é um problema do serviço público, não do sistema. Tente novamente em alguns minutos.",
+             'mensagem' => "A base pública do CNJ está instável no momento ({$ultimoErro}). Isso é um problema do serviço público, não do sistema. Tente novamente em alguns minutos.",
         ];
     }
 }

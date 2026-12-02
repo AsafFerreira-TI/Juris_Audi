@@ -79,6 +79,16 @@
 .gcal-event-meta strong { font-weight: 600; }
 .gcal-event-link { display: inline-block; color: #795700; text-decoration: underline; font-size: 13px; margin-top: 8px; }
 .gcal-feedback { min-height: 20px; font-size: 12px; color: #666; margin: 2%; }
+
+.gcal-day.has-multiple-events {
+    background-color: #fff3cd; /* Amarelo claro */
+    border: 1px solid #ffc107;
+}
+
+.gcal-day.has-multiple-events .gcal-day-indicator {
+    color: #856404;
+    font-weight: bold;
+}
 @media (max-width: 850px) {
     .gcal-layout { grid-template-columns: 1fr; }
 }
