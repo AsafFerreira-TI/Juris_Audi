@@ -8,10 +8,10 @@ RUN apt-get update && apt-get install -y \
 # 2. Instala extensões do PHP (incluindo pdo_pgsql para o Supabase)
 RUN docker-php-ext-install pdo_pgsql pgsql mbstring exif pcntl bcmath gd
 
-# 3. Instala o Google Chrome oficial no Linux
-RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/googlechrome-linux-keyring.gpg \
-    && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/googlechrome-linux-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list \
-    && apt-get update && apt-get install -y google-chrome-stable
+# 3. Instala o Google Chrome oficial diretamente pelo pacote .deb
+RUN wget -q https://google.com \
+    && apt-get install -y ./google-chrome-stable_current_amd64.deb \
+    && rm google-chrome-stable_current_amd64.deb
 
 # 4. Instala o Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
