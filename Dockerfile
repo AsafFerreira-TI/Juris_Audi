@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
 RUN docker-php-ext-install pdo_pgsql pgsql zip intl mbstring exif pcntl bcmath gd
 
 # 3. Instala o Google Chrome oficial diretamente pelo pacote .deb
-RUN wget -q https://google.com \
+RUN wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
     && apt-get install -y ./google-chrome-stable_current_amd64.deb \
     && rm google-chrome-stable_current_amd64.deb
 
