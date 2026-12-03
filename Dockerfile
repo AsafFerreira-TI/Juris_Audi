@@ -1,14 +1,14 @@
 FROM php:8.3-cli
 
-# 1. Instala dependências do sistema, PostgreSQL (Supabase), Python e Xvfb (tela virtual)
+# 1. Instala dependências do sistema, PostgreSQL (Supabase), Python, Node.js/NPM e Xvfb
 RUN apt-get update && apt-get install -y \
-    git curl zip unzip libpng-dev libonig-dev libxml2-dev libpq-dev \
-    python3 python3-pip python3-venv xvfb wget gnupg
+    git curl zip unzip libzip-dev libicu-dev libpng-dev libonig-dev libxml2-dev libpq-dev \
+    python3 python3-pip python3-venv xvfb wget nodejs npm
 
-# 2. Instala extensões do PHP (incluindo pdo_pgsql para o Supabase)
-RUN docker-php-ext-install pdo_pgsql pgsql mbstring exif pcntl bcmath gd
+# 2. Instala extensões do PHP (Supabase + Firebase SDK + Laravel)
+RUN docker-php-ext-install pdo_pgsql pgsql zip intl mbstring exif pcntl bcmath gd
 
-# 3. Instala o Google Chrome oficial diretamente pelo pacote .deb
+# 3. Instala o Google Chrome oficial diretamente pelo pacote .deb (sem erro de GPG)
 RUN wget -q https://google.com \
     && apt-get install -y ./google-chrome-stable_current_amd64.deb \
     && rm google-chrome-stable_current_amd64.deb
@@ -20,8 +20,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www
 COPY . .
 
-# 6. Instala dependências do Laravel e do Python (apontando para /python/requirements.txt)
+# 6. Instala dependências do Laravel, compila o Frontend (Vite/Tailwind) e instala Python
 RUN composer install --no-dev --optimize-autoloader
+RUN npm install && npm run build
 RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install --no-cache-dir -r python/requirements.txt
@@ -29,5 +30,5 @@ RUN pip install --no-cache-dir -r python/requirements.txt
 # 7. Ajusta permissões do Laravel
 RUN chmod -R 775 storage bootstrap/cache
 
-# 8. Inicia o Queue Worker (para o Job BuscarProcessos) e o Site simultaneamente
+# 8. Inicia o Queue Worker (BuscarProcessos) e o servidor Web simultaneamente
 CMD ["sh", "-c", "php artisan config:cache && xvfb-run --auto-servernum php artisan queue:work --timeout=320 & xvfb-run --auto-servernum php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
