@@ -17,6 +17,8 @@ class BuscarProcessos implements ShouldQueue
 {
     use Queueable, Dispatchable, InteractsWithQueue, SerializesModels;
 
+    public $timeout = 320;
+
     protected $userId;
     protected $numeroProcesso;
     protected $sistemaOrigem;
@@ -44,7 +46,7 @@ class BuscarProcessos implements ShouldQueue
         ]);
 
         // 4. Executa o script Python passando as credenciais via argumento
-        $resultado = Process::run([
+        $resultado = Process::timeout(300)->run([
             'python3',
             base_path('python/factory_bot.py'),
             $credenciais,
@@ -54,7 +56,7 @@ class BuscarProcessos implements ShouldQueue
 
         // 5. Trata o retorno do Python
         if ($resultado->successful()) {
-            $dadosColetados = json_decode($resultado->output(), true);
+            $dados = json_decode($resultado->output(), true);
 
             if (isset($dados['sucesso']) && $dados['sucesso']) {
 
@@ -91,7 +93,7 @@ class BuscarProcessos implements ShouldQueue
         }
         else {
             // Trata erros de execução (Logar o erro para monitoramento)
-            \Log::error('Erro no Bot ({$this->sistemaOrigem}): ' . $resultado->errorOutput());
+            \Log::error("Erro no Bot ({$this->sistemaOrigem}): " . $resultado->errorOutput());
         }
     }
 }

@@ -10,7 +10,7 @@ import undetected_chromedriver as uc
 def fazer_login(usuario, senha):
     # Inicializa o Chrome de forma indetectável
     options = uc.ChromeOptions()
-    options.add_argument('--headless') # Roda sem abrir a janela no servidor
+    options.add_argument('--headless=new') # Roda sem abrir a janela no servidor
     options.add_argument('--no-sandbox')
     options.add_argument('--disable-dev-shm-usage')
 
