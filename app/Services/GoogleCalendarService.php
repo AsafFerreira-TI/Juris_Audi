@@ -2,12 +2,15 @@
 
 namespace App\Services;
 
+use App\Models\Audiencias;
+use Google\Service\Calendar\Event;
 use Carbon\CarbonImmutable;
 use Google\Client as GoogleClient;
 use Google\Service\Calendar;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Throwable;
+
 
 class GoogleCalendarService
 {
@@ -30,15 +33,11 @@ class GoogleCalendarService
         $client = new GoogleClient();
         $client->setApplicationName(config('app.name', 'Laravel'));
         $client->setAuthConfig($path);
-        $client->setScopes([Calendar::CALENDAR_READONLY]);
+        $client->setScopes([Calendar::CALENDAR]);
 
         return $client;
     }
 
-    /**
-     * Retorna os eventos que começam ou ocorrem durante o mês indicado.
-     * O timeMin/timeMax usa o fuso configurado no Laravel.
-     */
 public function eventsForMonth(int $year, int $month): array
 {
     $timezone = config('app.timezone', 'UTC');
@@ -47,7 +46,6 @@ public function eventsForMonth(int $year, int $month): array
 
     $service = new Calendar($this->client());
 
-    // 1. Listar todos os calendários acessíveis
     try {
         $calendarList = $service->calendarList->listCalendarList();
     } catch (Throwable $e) {
@@ -64,7 +62,6 @@ public function eventsForMonth(int $year, int $month): array
     $allItems = [];
     $errosPorCalendario = [];
 
-    // 2. Iterar sobre cada calendário — falha em um NÃO derruba os outros
     foreach ($calendarList->getItems() as $calendarEntry) {
         $calendarId = $calendarEntry->getId();
         $calendarName = $calendarEntry->getSummary() ?: $calendarId;
@@ -92,32 +89,24 @@ public function eventsForMonth(int $year, int $month): array
                 'message'       => $e->getMessage(),
             ]);
 
-            // Continua para o próximo calendário
         }
     }
 
-    // Se NENHUM calendário retornou eventos E houve erros, sinaliza problema
     if (empty($allItems) && !empty($errosPorCalendario) && count($errosPorCalendario) === count($calendarList->getItems())) {
         throw new RuntimeException(
             'Não foi possível carregar nenhuma agenda do Google Calendar.'
         );
     }
 
-    // 3. Ordenar por data de início (usando CarbonImmutable, robusto para dia inteiro)
-    usort($allItems, function (array $a, array $b): int {
-        $tsA = $this->timestampDoEvento($a['inicio'], $timezone);
-        $tsB = $this->timestampDoEvento($b['inicio'], $timezone);
-
-        return $tsA <=> $tsB;
-    });
+        usort($allItems, function (array $a, array $b): int {
+            $tsA = strtotime($a['inicio'] ?? '');
+            $tsB = strtotime($b['inicio'] ?? '');
+            return $tsA <=> $tsB;
+        });
 
     return $allItems;
 }
 
-/**
- * Coleta os eventos de UM calendário, com paginação, e injeta em $allItems.
- * Lança exceção em caso de erro — quem chama decide se propaga ou ignora.
- */
 private function coletarEventosDoCalendario(
     Calendar $service,
     string $calendarId,
@@ -169,12 +158,11 @@ private function coletarEventosDoCalendario(
 
 private function deveIgnorarCalendario(string $calendarId): bool
 {
-    // Feriados brasileiros (qualquer idioma)
+
     if (str_contains($calendarId, 'brazilian#holiday@group.v.calendar.google.com')) {
         return true;
     }
 
-    // Semanas de números / contatos / tarefas (não são eventos reais)
     $ignorar = [
         //'#weeknum@group.v.calendar.google.com',
         '#contacts@group.v.calendar.google.com',
@@ -190,9 +178,6 @@ private function deveIgnorarCalendario(string $calendarId): bool
     return false;
 }
 
-/**
- * Converte uma data (ISO com hora OU data pura) em timestamp, respeitando o fuso.
- */
 private function timestampDoEvento(?string $data, string $timezone): int
 {
     if (!$data) {
@@ -200,10 +185,105 @@ private function timestampDoEvento(?string $data, string $timezone): int
     }
 
     try {
-        // Se for apenas data (Y-m-d), Carbon interpreta como meia-noite no fuso
         return CarbonImmutable::parse($data, $timezone)->getTimestamp();
     } catch (Throwable) {
         return 0;
     }
 }
+ private function montarEvento(Audiencias $audiencia): Event
+    {
+        $timezone = 'America/Sao_Paulo';
+
+        $inicio = CarbonImmutable::parse(
+            $audiencia->data_audiencia,
+            $timezone
+        )->setTimezone($timezone);
+
+        $fim = $inicio->addMinutes(
+            (int) $audiencia->duracao_minutos
+        );
+
+        return new Event([
+            'summary' => 'Audiência - ' . $audiencia->tipo_audiencia,
+
+            'description' => 'Audiência cadastrada no sistema.',
+
+            'visibility' => 'private',
+
+            'start' => [
+                'dateTime' => $inicio->toRfc3339String(),
+                'timeZone' => $timezone,
+            ],
+
+            'end' => [
+                'dateTime' => $fim->toRfc3339String(),
+                'timeZone' => $timezone,
+            ],
+
+            'reminders' => [
+                'useDefault' => false,
+                'overrides' => [
+                    [
+                        'method' => 'email',
+                        'minutes' => 1440,
+                    ],
+                    [
+                        'method' => 'popup',
+                        'minutes' => 15,
+                    ],
+                ],
+            ],
+        ]);
+    }
+
+    public function createEvent(Audiencias $audiencia): string
+    {
+        $service = new Calendar($this->client());
+
+        $calendarId = config(
+            'services.google_calendar.id',
+            'primary'
+        );
+
+        $evento = $service->events->insert(
+            $calendarId,
+            $this->montarEvento($audiencia)
+        );
+
+        return $evento->getId();
+    }
+
+    public function updateEvent(
+        string $eventId,
+        Audiencias $audiencia
+    ): void {
+        $service = new Calendar($this->client());
+
+        $calendarId = config(
+            'services.google_calendar.id',
+            'primary'
+        );
+
+        $service->events->patch(
+            $calendarId,
+            $eventId,
+            $this->montarEvento($audiencia)
+        );
+    }
+
+    public function deleteEvent(string $eventId): void
+    {
+        $service = new Calendar($this->client());
+
+        $calendarId = config(
+            'services.google_calendar.id',
+            'primary'
+        );
+
+        $service->events->delete(
+            $calendarId,
+            $eventId
+        );
+    }
+
 }

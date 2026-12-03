@@ -2,7 +2,6 @@
 <footer class="bg-dark text-light pt-5 pb-3">
   <div class="container">
 
-    <!-- 1. BANNER CTA DE AGENDAMENTO -->
     <div class="card bg-secondary bg-opacity-10 border-secondary border-opacity-25 rounded-4 p-4 mb-5">
       <div class="row align-items-center">
         <div class="col-md-8 d-flex align-items-center mb-3 mb-md-0">
@@ -22,9 +21,7 @@
       </div>
     </div>
 
-    <!-- 2. NAVEGAÇÃO PRINCIPAL DO RODAPÉ -->
     <div class="row gy-4 mb-5">
-      <!-- Coluna 1: Logo e Sobre -->
       <div class="col-lg-3 col-md-6">
         <div class="d-flex align-items-center mb-3">
           <div class="border border-warning border-2 rounded-circle p-2 me-2 d-inline-flex justify-content-center align-items-center" style="width: 60px; height: 60px;">
@@ -45,7 +42,6 @@
         </div>
       </div>
 
-      <!-- Coluna 2: Navegação -->
       <div class="col-lg-3 col-md-6">
         <h6 class="fw-bold text-white mb-3">Navegação</h6>
         <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
@@ -57,7 +53,6 @@
         </ul>
       </div>
 
-      <!-- Coluna 3: Soluções -->
       <div class="col-lg-3 col-md-6">
         <h6 class="fw-bold text-white mb-3">Soluções</h6>
         <ul class="list-unstyled text-secondary small d-flex flex-column gap-2 mb-0">
@@ -69,7 +64,6 @@
         </ul>
       </div>
 
-      <!-- Coluna 4: Contato -->
       <div class="col-lg-3 col-md-6">
         <h6 class="fw-bold text-white mb-3">Contato</h6>
         <ul class="list-unstyled text-secondary small d-flex flex-column gap-3 mb-0">
@@ -87,7 +81,6 @@
       </div>
     </div>
 
-    <!-- 3. DIREITOS E TERMOS -->
     <div class="border-top border-secondary border-opacity-25 pt-3 mt-4">
       <div class="row align-items-center text-secondary small">
         <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">

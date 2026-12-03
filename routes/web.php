@@ -15,17 +15,15 @@ use App\Http\Controllers\ConsultaController;
 use App\Http\Controllers\GoogleCalendarController;
 use App\Http\Controllers\ClienteController;
 
-// Página inicial
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Páginas públicas
 Route::get('/sobre', [SobreController::class, 'index'])->name('sobre');
 Route::get('/servicos', [ServicosController::class, 'index'])->name('servicos');
 Route::get('/solucoes', [SolucaoController::class, 'index'])->name('solucoes');
 Route::get('/recursos', fn() => view('recursos'))->name('recursos');
 Route::get('/contato', fn() => view('contato'))->name('contato');
 
-// Autenticação
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 
@@ -33,8 +31,6 @@ Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('regi
 Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-// Verificação 2FA
 
 
 Route::get('/verificar-codigo', function () {
@@ -50,20 +46,16 @@ Route::post('/verificar-codigo', [
     'verificarCodigo2FA'
 ])->name('2fa.verificar');
 
-// Clientes
 Route::middleware(['auth'])->group(function () {
 
     Route::resource('clientes', ClienteController::class);
 
-    // Dashboard
     Route::get('/dashboard', function () {
         return redirect()->route('home');
     })->name('dashboard');
 
-    // Perfil
     Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
 
-    // Processos
     Route::post('processos/da-consulta', [
         ProcessoController::class,
         'createFromConsulta'
@@ -71,14 +63,12 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('processos', ProcessoController::class);
 
-    // Consulta
     Route::get('/consulta', [ConsultaController::class, 'index'])
         ->name('consulta.index');
 
     Route::post('/consulta', [ConsultaController::class, 'buscar'])
         ->name('consulta.buscar');
 
-    // Agenda Google
     Route::prefix('agenda-google')->name('google-calendar.')->group(function () {
 
         Route::get('/', [GoogleCalendarController::class, 'index'])
@@ -89,4 +79,11 @@ Route::middleware(['auth'])->group(function () {
 
     });
 
+});
+
+Route::middleware('auth')->group(function () {
+    Route::resource(
+        'audiencias',
+        \App\Http\Controllers\AudienciaController::class
+    );
 });

@@ -8,7 +8,6 @@
 
 <div class="perfil-page">
 
-    <!-- CABEÇALHO -->
     <div class="perfil-header">
 
         <div class="perfil-titulo">
@@ -22,8 +21,6 @@
             </p>
         </div>
 
-
-        <!-- CARD PRINCIPAL -->
         <div class="perfil-resumo">
 
             <div class="avatar">
@@ -55,11 +52,8 @@
 
     </div>
 
-
-    <!-- INFORMAÇÕES -->
     <div class="informacoes-grid">
 
-        <!-- NOME -->
         <div class="info-card">
 
             <div class="info-icon">
@@ -76,8 +70,6 @@
 
         </div>
 
-
-        <!-- EMAIL -->
         <div class="info-card">
 
             <div class="info-icon">
@@ -94,8 +86,6 @@
 
         </div>
 
-
-        <!-- TELEFONE -->
         <div class="info-card">
 
             <div class="info-icon">
@@ -112,8 +102,6 @@
 
         </div>
 
-
-        <!-- OAB -->
         <div class="info-card">
 
             <div class="info-icon">
@@ -132,8 +120,6 @@
 
     </div>
 
-
-    <!-- INFORMAÇÕES ADICIONAIS -->
     <div class="informacoes-adicionais">
 
         <div class="adicionais-titulo">
@@ -183,8 +169,6 @@
 
     </div>
 
-
-    <!-- BOTÃO EDITAR -->
     <a href="#" class="editar-informacoes">
 
         <i class="fa-solid fa-pen"></i>

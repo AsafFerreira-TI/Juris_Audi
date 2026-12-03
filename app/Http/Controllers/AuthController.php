@@ -37,7 +37,7 @@ class AuthController extends Controller
             'telefone_advg' => $dados['telefone_advg'],
             'password' => Hash::make($dados['password']),
         ]);
-        // Enviar email de boas-vindas
+
         Mail::to($dados['email_advg'])
             ->send(new BemVindoMail($dados['nome_advg']));
 
@@ -64,16 +64,15 @@ class AuthController extends Controller
 
             $usuario = Auth::user();
 
-            // Envia o código de autenticação
-            Auth::logout();
+            //Auth::logout();
 
-            return $this->enviarCodigo2FA($usuario);
+            //return $this->enviarCodigo2FA($usuario);
         }
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return $this->enviarCodigo2FA(Auth::user());
+            //return $this->enviarCodigo2FA(Auth::user());
             return redirect()
             ->route('processos.index')
             ->with('sucesso', 'Login efetuado com sucesso!');
@@ -96,80 +95,80 @@ class AuthController extends Controller
     {
         Auth::logout();
         $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        //$request->session()->regenerateToken();
 
         return redirect('/login');
     }
 
-    public function enviarCodigo2FA($usuario)
-    {
+   // public function enviarCodigo2FA($usuario)
+   // {
         // Gera código de 6 dígitos
-        $codigo = (string) random_int(100000, 999999);
+//$codigo = (string) random_int(100000, 999999);
 
         // Invalida códigos anteriores
-        Codigo2FA::where('usuario_id', $usuario->id)
-            ->where('used', false)
-            ->update(['used' => true]);
+      //  Codigo2FA::where('usuario_id', $usuario->id)
+         //   ->where('used', false)
+        //    ->update(['used' => true]);
 
         // Salva o hash do código
-        Codigo2FA::create([
-            'usuario_id' => $usuario->id,
-            'codigo_hash' => Hash::make($codigo),
-            'expira_em' => now()->addMinutes(5),
-            'used' => false
-        ]);
+      //  Codigo2FA::create([
+       //     'usuario_id' => $usuario->id,
+        //    'codigo_hash' => Hash::make($codigo),
+        //    'expira_em' => now()->addMinutes(5),
+         //   'used' => false
+      //  ]);
 
         // Guarda o usuário na sessão, sem autenticar ainda
-        session([
-            'usuario_2fa_id' => $usuario->id
-        ]);
+    //    session([
+      //      'usuario_2fa_id' => $usuario->id
+     //   ]);
 
         // Envia o e-mail
-        Mail::to($usuario->email_advg)
-            ->send(new CodigoVerificacao($codigo));
+   //     Mail::to($usuario->email_advg)
+        //    ->send(new CodigoVerificacao($codigo));
 
-        return redirect()->route('2fa.form')
-            ->with('success', 'Código enviado para seu e-mail!');
-    }
+      //  return redirect()->route('2fa.form')
+          //  ->with('success', 'Código enviado para seu e-mail!');
+    //}
 
-    public function verificarCodigo2FA(Request $request)
-    {
-        $request->validate([
-            'codigo' => 'required|digits:6'
-        ]);
+   // public function verificarCodigo2FA(Request $request)
+   // {
+    //    $request->validate([
+       //     'codigo' => 'required|digits:6'
+     //   ]);
 
-        $usuarioId = session('usuario_2fa_id');
+      //  $usuarioId = session('usuario_2fa_id');
 
-        if (!$usuarioId) {
-            return redirect()->route('login');
-        }
+    //    if (!$usuarioId) {
+     //       return redirect()->route('login');
+      //  }
 
-        $registro = Codigo2FA::where('usuario_id', $usuarioId)
-            ->where('used', false)
-            ->where('expira_em', '>', now())
-            ->latest('id')
-            ->first();
+//$registro = Codigo2FA::where('usuario_id', $usuarioId)
+            //->where('used', false)
+           // ->where('expira_em', '>', now())
+          //  ->latest('id')
+           // ->first();
 
-        if (!$registro || !Hash::check(
-            $request->codigo,
-            $registro->codigo_hash
-        )) {
-           return back()->withErrors([
-                'codigo' => 'Código inválido ou expirado.'
-            ]);
-        }
+      //  if (!$registro || !Hash::check(
+         //   $request->codigo,
+        //    $registro->codigo_hash
+      //  )) {
+       //    return back()->withErrors([
+             //   'codigo' => 'Código inválido ou expirado.'
+          //  ]);
+//}
 
         // Marca o código como utilizado
-        $registro->update(['used' => true]);
+       // $registro->update(['used' => true]);
 
         // Recupera o usuário
-        $usuario = \App\Models\User::findOrFail($usuarioId);
+       // $usuario = \App\Models\User::findOrFail($usuarioId);
 
         // Finalmente libera o acesso
-        Auth::login($usuario);
+       // Auth::login($usuario);
 
-        session()->forget('usuario_2fa_id');
+       // session()->forget('usuario_2fa_id');
 
-        return redirect()->intended('/dashboard');
-    }
+       // return redirect()->intended('/dashboard');
+  //  }
 }

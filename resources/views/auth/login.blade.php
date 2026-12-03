@@ -16,7 +16,6 @@
     <h1>Entrar</h1>
         @csrf
 
-        {{-- E-mail --}}
         <div class="mb-3">
             <label class="form-label">E-mail</label>
             <input
